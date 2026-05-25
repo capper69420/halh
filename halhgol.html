@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Халхын голын дайн (1939)</title>
+<style>
+:root {
+  --bg: #0f1720;
+  --panel: #172230;
+  --panel-2: #1f2d3e;
+  --text: #e8eef6;
+  --muted: #9fb0c3;
+  --accent: #d97742;
+  --accent-2: #f0a868;
+  --correct: #2ea66a;
+  --wrong: #d04848;
+  --border: #2a3a4f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(180deg, #0b1118 0%, #131c27 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+.container { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+header { text-align: center; margin-bottom: 28px; }
+header h1 { font-size: 2.2rem; margin: 0 0 6px; color: var(--accent-2); }
+.subtitle { margin: 0; color: var(--muted); }
+.card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px 26px; margin-bottom: 22px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+.card h2 { margin-top: 0; color: var(--accent-2); border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.card h3 { color: var(--accent-2); margin-top: 24px; margin-bottom: 10px; }
+.hero { margin: 0 0 18px; }
+.hero img { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
+.hero figcaption, .gallery figcaption {
+  text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 6px; font-style: italic;
+}
+.facts-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+.facts-table th, .facts-table td {
+  text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top;
+}
+.facts-table th { color: var(--muted); font-weight: 500; width: 35%; }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px dashed var(--border); }
+.timeline li:last-child { border-bottom: none; }
+.timeline .date { color: var(--accent-2); font-weight: 600; min-width: 110px; font-variant-numeric: tabular-nums; }
+.timeline .event { color: var(--text); }
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.person { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: center; }
+.avatar {
+  width: 110px; height: 110px; margin: 0 auto 12px; border-radius: 50%;
+  overflow: hidden; border: 2px solid var(--accent); background: var(--panel);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem; font-weight: 700; color: var(--accent-2); background: var(--panel);
+}
+.person h3 { margin: 0 0 4px; color: var(--accent-2); }
+.role { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; font-style: italic; }
+.person p { margin: 0; font-size: 0.92rem; text-align: left; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.gallery figure { margin: 0; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.gallery img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.gallery.monuments img { height: 220px; object-fit: cover; }
+.gallery.monuments figcaption { padding: 10px 12px; line-height: 1.4; }
+.gallery figcaption { padding: 8px 10px; }
+.sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.side {
+  background: var(--panel-2); border: 1px solid var(--border);
+  border-left: 4px solid var(--muted); border-radius: 10px; padding: 14px 16px;
+}
+.side.ally { border-left-color: #4a90e2; }
+.side.enemy { border-left-color: var(--wrong); }
+.side.neutral { border-left-color: var(--accent-2); }
+.side-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.side-head .flag { font-size: 2rem; line-height: 1; }
+.side-head h3 { margin: 0; color: var(--accent-2); font-size: 1.05rem; }
+.side-tag { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.stance { font-style: italic; color: var(--accent-2); margin-bottom: 8px; font-size: 0.92rem; }
+.side p { margin: 0; font-size: 0.92rem; }
+.significance { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+.sig-item {
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; border-top: 3px solid var(--accent);
+}
+.sig-item h3 { margin: 0 0 8px; color: var(--accent-2); font-size: 1rem; }
+.sig-item p { margin: 0; font-size: 0.92rem; }
+.quiz { padding-left: 20px; margin: 0; }
+.quiz li { margin-bottom: 18px; }
+.q { font-weight: 600; margin-bottom: 8px; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.opt {
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 12px; cursor: pointer; text-align: left;
+  font-size: 0.95rem; transition: background 0.15s, border-color 0.15s; font-family: inherit;
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.picked { border-color: var(--accent); background: #243447; }
+.opt.correct { background: rgba(46, 166, 106, 0.25); border-color: var(--correct); }
+.opt.wrong { background: rgba(208, 72, 72, 0.25); border-color: var(--wrong); }
+.actions { margin-top: 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.primary {
+  background: var(--accent); color: white; border: none; border-radius: 8px;
+  padding: 10px 18px; font-weight: 600; cursor: pointer; font-family: inherit; font-size: 0.95rem;
+}
+.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.primary:hover:not(:disabled) { background: var(--accent-2); }
+.score { font-size: 1.1rem; color: var(--accent-2); }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 30px; }
+footer .authors { margin-top: 8px; color: var(--accent-2); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Халхын голын дайн</h1>
+    <p class="subtitle">Түүхийн хичээлийн танилцуулга &amp; шалгалт</p>
+  </header>
+
+  <section class="card">
+    <h2>Халхын голын дайн (1939)</h2>
+    <figure class="hero">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Battle_of_Khalkhin_Gol-Mongolian_cavalry.jpg" alt="Монголын морьт цэрэг — Халхын гол, 1939 он" loading="lazy" />
+      <figcaption>Монголын морьт цэрэг — Халхын гол, 1939 он</figcaption>
+    </figure>
+    <p>Халхын голын дайн (Японд "Номонханы хэрэг" гэдэг) нь 1939 оны 5 сараас 9 сар хүртэл БНМАУ-ын зүүн хязгаар Халхын голын сав нутагт ЗХУ-Монголын холбоот цэрэг ба Японы Квантуны арми-Манж Гогийн цэргийн хооронд өрнөсөн зэвсэгт мөргөлдөөн юм. Хилийн маргаанаас эхэлсэн жижиг мөргөлдөөн нь үе шаттайгаар томорч, эцэстээ 20-р зууны цэргийн түүхэнд анх удаа танк, нисэх онгоц, артиллерийг хослуулсан "гүн рүү цохих" орчин үеийн ажиллагааны жишиг тогтоосон томоохон тулаан болсон.</p>
+    <p>1939 оны 8 сарын 20-нд Г.К.Жуковын удирдсан 1-р армийн бүлэг 50 мянга гаруй цэрэг, 500 шахам танк, 500 орчим нисэх онгоцоор гэнэтийн довтолгоо хийж, Японы 6-р армийн гол хүчийг хүрээлэн устгасан. Ингэснээр Японы Квантуны арми хүнд цохилт авч, цаашид ЗХУ-тай тулалдахаас татгалзан "урагшаа тэлэх" стратегийг сонгоход хүргэсэн нь дэлхийн хоёрдугаар дайны явцад чухал нөлөө үзүүлсэн.</p>
+    <p>Монголын тал дайнд морьт цэргийн 6, 8-р дивиз, нисэх онгоцны эскадрилиар оролцож, 3000 гаруй цэрэг амь үрэгджээ. Энэхүү ялалт нь БНМАУ-ын тусгаар тогтнолыг бэхжүүлэх түүхэн ач холбогдолтой үйл явдал болсон.</p>
+
+    <h3>Гол баримтууд</h3>
+    <table class="facts-table">
+      <tbody>
+        <tr><th>Хугацаа</th><td>1939.05.11 – 1939.09.16 (4 сар орчим)</td></tr>
+        <tr><th>Газар</th><td>Халхын гол, Дорнод аймаг, БНМАУ</td></tr>
+        <tr><th>Холбоотон тал</th><td>БНМАУ, ЗХУ</td></tr>
+        <tr><th>Эсрэг тал</th><td>Японы эзэнт гүрэн, Манж Го</td></tr>
+        <tr><th>Холбоотны хүч</th><td>~74,000 цэрэг, 550 танк, 500 онгоц</td></tr>
+        <tr><th>Японы хүч</th><td>~38,000 цэрэг, 130 танк, 300 орчим онгоц</td></tr>
+        <tr><th>Үр дүн</th><td>Холбоотны бүрэн ялалт; Москвагийн гал зогсоох гэрээ</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Үйл явдлын дараалал</h3>
+    <ul class="timeline">
+      <li><span class="date">1939.05.11</span><span class="event">Японы морьт отряд Халхын голыг гатлан Монголын хилийн заставыг довтолсон.</span></li>
+      <li><span class="date">1939.05.28–29</span><span class="event">Эхний томоохон мөргөлдөөн. Японы Ямагатагийн отряд бүтэлгүйтсэн.</span></li>
+      <li><span class="date">1939.06–07</span><span class="event">Агаарын тулаан өрнөж, ЗХУ-ын нисэх хүч давамгай байр суурьтай болсон.</span></li>
+      <li><span class="date">1939.07.02–05</span><span class="event">Японы 23-р дивиз гол гатлан довтолсон ч Баянцагааны өндөрлөг дээр ялагдсан.</span></li>
+      <li><span class="date">1939.08.20</span><span class="event">Жуковын ерөнхий довтолгоо эхэлсэн — танк, артиллери, нисэх хүчний хосолсон цохилт.</span></li>
+      <li><span class="date">1939.08.31</span><span class="event">Японы 6-р арми бүрэн хүрээлэгдэж устгагдсан.</span></li>
+      <li><span class="date">1939.09.16</span><span class="event">Москвад гал зогсоох гэрээнд гарын үсэг зурсан.</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Газрын зураг — Халхын голын байршил</h2>
+    <figure class="hero">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Khalkhgol%2C_Dornod.png/500px-Khalkhgol%2C_Dornod.png" alt="Халхгол сум, Дорнод аймаг — Монгол улсын зүүн хязгаар" loading="lazy" />
+      <figcaption>Халхгол сум, Дорнод аймаг — Монгол улсын зүүн хязгаар</figcaption>
+    </figure>
+    <p>Дайн болсон газар нь өнөөгийн Дорнод аймгийн Халхгол сумын нутаг, БНМАУ-Манж Гогийн хилийн дагуу үргэлжилсэн Халхын голын баруун эргийн тэгш тал юм. Улаанбаатараас зүүн тийш ойролцоогоор 750 км, аймгийн төв Чойбалсан хотоос 300 гаруй км зайтай.</p>
+  </section>
+
+  <section class="card">
+    <h2>Оролцогч улсуудын байр суурь</h2>
+    <div class="sides">
+      <article class="side ally">
+        <div class="side-head"><span class="flag">🇲🇳</span><div><h3>БНМАУ (Монгол)</h3><span class="side-tag">Холбоотон</span></div></div>
+        <div class="stance">Тусгаар тогтнолоо хамгаалах</div>
+        <p>1921 оны хувьсгалаас хойш ЗХУ-тай ойр харилцаатай байсан БНМАУ нь Японы түрэмгийллийн эсрэг улсын тусгаар тогтнол, нутаг дэвсгэрийн бүрэн бүтэн байдлаа хамгаалахаар дайнд орсон. Х.Чойбалсангийн засгийн газар бүх нөөц боломжоо ЗХУ-тай хамтын хамгаалалтад зориулсан.</p>
+      </article>
+      <article class="side ally">
+        <div class="side-head"><span class="flag">🇷🇺</span><div><h3>Зөвлөлт Холбоот Улс</h3><span class="side-tag">Холбоотон</span></div></div>
+        <div class="stance">Алс Дорнодын стратегийн ашиг сонирхлоо хамгаалах</div>
+        <p>1936 онд Монголтой байгуулсан Харилцан туслалцах гэрээний дагуу цэргээ оруулсан. ЗХУ-ын зорилго нь Японы тэлэлтийг зогсоож, Сибирь, Алс Дорнодын аюулгүй байдлыг хангах, мөн Европын фронттой зэрэгцэн хоёр фронтын дайн хийхээс зайлсхийх явдал байв.</p>
+      </article>
+      <article class="side enemy">
+        <div class="side-head"><span class="flag">🇯🇵</span><div><h3>Японы эзэнт гүрэн</h3><span class="side-tag">Эсрэг тал</span></div></div>
+        <div class="stance">"Хойшоо тэлэх" (Хокушин-рон) стратеги</div>
+        <p>Квантуны арми ЗХУ-ыг сулруулж, Сибирь рүү тэлэх боломжийг шалгахаар хилийн маргааныг ашигласан. Гэхдээ Токиогийн төв засаг энэ ажиллагааг бүрэн дэмжээгүй — Квантуны арми бие даан "өөрийн санаачилгаар" дайтсан тал бий.</p>
+      </article>
+      <article class="side enemy">
+        <div class="side-head"><span class="flag">🏳️</span><div><h3>Манж Го</h3><span class="side-tag">Эсрэг тал</span></div></div>
+        <div class="stance">Японы хяналтан дахь хүүхэлдэй улс</div>
+        <p>1932 онд Японы Квантуны арми Манжуурыг эзэлж байгуулсан хүүхэлдэй улс. Хилийн маргааныг өдөөж, Японы талд цэрэг гаргасан боловч цэргийн ажиллагаанд хоёрдогч үүрэгтэй оролцсон.</p>
+      </article>
+      <article class="side neutral">
+        <div class="side-head"><span class="flag">🇩🇪</span><div><h3>Герман (шууд бус)</h3><span class="side-tag">Дипломат нөлөө</span></div></div>
+        <div class="stance">Япон-Зөвлөлтийн зөрчилдөөнөөс ашиг олох</div>
+        <p>Дайны яг үед буюу 1939.08.23-нд Молотов-Риббентропын гэрээнд гарын үсэг зурснаар Япон холбоотон Германдаа гомдож, Берлин-Токиогийн харилцаа муудсан. Энэ нь Японыг улам тусгаарласан хүчин зүйл болсон.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Оролцсон гол хүмүүс</h2>
+    <div class="people">
+      <article class="person">
+        <div class="avatar"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%B9_%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D1%87_%D0%96%D1%83%D0%BA%D0%BE%D0%B2_%D0%B2_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9_%D1%84%D0%BE%D1%80%D0%BC%D0%B5_%28cropped%29.jpg/250px-%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%B9_%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D1%87_%D0%96%D1%83%D0%BA%D0%BE%D0%B2_%D0%B2_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9_%D1%84%D0%BE%D1%80%D0%BC%D0%B5_%28cropped%29.jpg" alt="Г.К.Жуков" loading="lazy" /></div>
+        <h3>Г.К.Жуков</h3>
+        <div class="role">Зөвлөлтийн 1-р армийн бүлгийн командлагч</div>
+        <p>Халхын голд бүхэлд нь хүрээлэн устгах ажиллагааг амжилттай хэрэгжүүлж, Зөвлөлт Холбоотны Баатар цолоор шагнагджээ. Хожим 2-р дайнд Берлиныг авсан маршал.</p>
+      </article>
+      <article class="person">
+        <div class="avatar"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Horloogiyn_Choybalsan.jpg/250px-Horloogiyn_Choybalsan.jpg" alt="Х.Чойбалсан" loading="lazy" /></div>
+        <h3>Х.Чойбалсан</h3>
+        <div class="role">БНМАУ-ын Маршал, Ерөнхий сайд</div>
+        <p>Монголын зэвсэгт хүчний ерөнхий командлагчийн хувьд ЗХУ-тай хамтран ажиллаж, Монголын талын дайны ажиллагааг улс төр, цэргийн талаар зохион байгуулсан.</p>
+      </article>
+      <article class="person">
+        <div class="avatar"><div class="avatar-placeholder">Ж</div></div>
+        <h3>Ж.Лхагвасүрэн</h3>
+        <div class="role">БНМАУ-ын генерал-лейтенант</div>
+        <p>Халхын голын дайнд штабын дарга, дараа нь морьт цэргийн бүлгийн командлагчаар оролцож, Жуковтой нягт хамтран ажилласан. БНМАУ-ын Баатар.</p>
+      </article>
+      <article class="person">
+        <div class="avatar"><div class="avatar-placeholder">Л</div></div>
+        <h3>Л.Дандар</h3>
+        <div class="role">Морьт цэргийн 8-р дивизийн командлагч</div>
+        <p>Хилийн анхны мөргөлдөөнөөс эхлэн оролцож, олон удаагийн тулалдаанд эрэлхэглэн тулалдсан. БНМАУ-ын Баатар цолоор шагнагджээ.</p>
+      </article>
+      <article class="person">
+        <div class="avatar"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Michitar%C5%8D_Komatsubara.jpg/250px-Michitar%C5%8D_Komatsubara.jpg" alt="Мичитаро Комацубара" loading="lazy" /></div>
+        <h3>Мичитаро Комацубара</h3>
+        <div class="role">Японы 23-р явган цэргийн дивизийн командлагч</div>
+        <p>Японы талаас гол цэргийн ажиллагааг удирдсан. 8-р сард хүрээлэгдсэний дараа дивизийг бараг бүхэлд нь алдаж, удалгүй ажлаас халагдсан.</p>
+      </article>
+      <article class="person">
+        <div class="avatar"><div class="avatar-placeholder">Ё</div></div>
+        <h3>Ёшижиро Умэзу</h3>
+        <div class="role">Японы Квантуны армийн ерөнхий командлагч (1939 оны 9-р сараас)</div>
+        <p>Комацубарагийн дараа Квантуны армийг хүлээж авч, Москвагийн гал зогсоох гэрээний хэлэлцээрийг гүйцэлдүүлсэн.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Зургийн цомог</h2>
+    <div class="gallery">
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Khalkhin_Gol_Soviet_tanks_1939.jpg/500px-Khalkhin_Gol_Soviet_tanks_1939.jpg" alt="BT-7 танкууд довтолгоонд оролцож байгаа нь" loading="lazy" /><figcaption>BT-7 танкууд довтолгоонд оролцож байгаа нь</figcaption></figure>
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/MNRA_soldiers_1939.jpg/500px-MNRA_soldiers_1939.jpg" alt="Монголын цэргүүд баруун эргийн тулалдаанд" loading="lazy" /><figcaption>Монголын цэргүүд баруун эргийн тулалдаанд</figcaption></figure>
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Japanese_soldiers_cross_Khalkhyn_Gol_river_1939.jpg/500px-Japanese_soldiers_cross_Khalkhyn_Gol_river_1939.jpg" alt="Японы цэргүүд Халхын голыг гатлаж байгаа нь" loading="lazy" /><figcaption>Японы цэргүүд Халхын голыг гатлаж байгаа нь</figcaption></figure>
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Khalkhin_Gol_Captured_Japanese_soldiers_1939.jpg/500px-Khalkhin_Gol_Captured_Japanese_soldiers_1939.jpg" alt="Олзлогдсон Японы цэргүүд" loading="lazy" /><figcaption>Олзлогдсон Японы цэргүүд</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Хөшөө, дурсгалт газрууд</h2>
+    <div class="gallery monuments">
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Zaisan_Memorial_in_Ulaanbaatar%2C_Mongolia.jpg" alt="Зайсангийн дурсгалт цогцолбор" loading="lazy" /><figcaption><strong>Зайсангийн дурсгалт цогцолбор</strong><br />Улаанбаатар хот — Халхын голын тулалдааныг тусгасан хана зурагтай (1971)</figcaption></figure>
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Mural_inside_the_Zaisan_Hill_Monument.png" alt="Зайсангийн ханын зураг" loading="lazy" /><figcaption><strong>Зайсангийн ханын зураг</strong><br />Халхын голын тулаан, ЗХУ-Монголын ялалтыг тусгасан панорам</figcaption></figure>
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/T-34-85_in_Ulaanbaatar.jpg" alt="T-34 танкийн хөшөө" loading="lazy" /><figcaption><strong>T-34 танкийн хөшөө</strong><br />Зайсангийн бэлд босгосон Зөвлөлтийн алдарт танкийн хөшөө</figcaption></figure>
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Dmitry_Medvedev_in_Mongolia_August_2009-3.jpg" alt="Жуковын хөшөө" loading="lazy" /><figcaption><strong>Жуковын хөшөө</strong><br />Улаанбаатар дахь Г.К.Жуковын хөшөө — Халхын голын ялалтын 70 жилийн ой (2009)</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Дайны ач холбогдол</h2>
+    <p>Халхын голын дайн нь зөвхөн нутаг дэвсгэрийн маргаан биш, дэлхийн хоёрдугаар дайны явц, Азийн геополитикт чухал нөлөө үзүүлсэн стратегийн ач холбогдолтой үйл явдал юм.</p>
+    <div class="significance">
+      <article class="sig-item"><h3>Монголын тусгаар тогтнолын баталгаа</h3><p>Япон-Манж Гогийн нэхэмжилж байсан Халхын голын зүүн эргийн нутгийг хадгалж, БНМАУ-ын тусгаар тогтнол, нутаг дэвсгэрийн бүрэн бүтэн байдлыг олон улсын түвшинд бэхжүүлсэн.</p></article>
+      <article class="sig-item"><h3>Японы стратеги "Урагшаа" эргэв</h3><p>Ялагдсан Япон ЗХУ-тай нүүр тулсан хойд чиглэлээс татгалзаж, Зүүн өмнөд Ази, Номхон далай руу тэлэх стратегийг сонгосон. Ингэснээр 1941 онд Перл Харбор руу довтлох замыг тавьсан.</p></article>
+      <article class="sig-item"><h3>ЗХУ Европын фронтод бэлдсэн</h3><p>Зүүн хязгаараа тогтворжуулсан ЗХУ нь 1941 онд Германы довтолгоо эхлэхэд Алс Дорнодын дивизүүдээ Москва руу зөөж чадсан. Зорге тагнуулын мэдээллээр "Япон хойшоо довтлохгүй" гэдгийг батлуулсан нь түүхэн ач холбогдолтой.</p></article>
+      <article class="sig-item"><h3>Жуковын цэргийн нэр хүнд</h3><p>Хүрээлэн устгах сонгодог ажиллагааг амжилттай хэрэгжүүлсэн Жуков Сталины итгэлийг хүлээж, дараа нь 2-р дайны гол маршал болсон. Халхын голын туршлага Москва, Сталинград, Курск, Берлинд хэрэглэгдсэн.</p></article>
+      <article class="sig-item"><h3>Орчин үеийн дайны жишиг</h3><p>Танк, нисэх онгоц, артиллери, явган цэргийг хослуулсан "хосолсон зэвсгийн" ажиллагаа, агаарын давамгайллыг түрүүлж олж авах зарчим, радио харилцаа холбоог ашиглах зэрэг нь дэлхийн цэргийн шинжлэх ухаанд чухал хувь нэмэр болсон.</p></article>
+      <article class="sig-item"><h3>Япон-Зөвлөлтийн төвийг сахилт</h3><p>1941.04.13-нд Япон-Зөвлөлтийн төвийг сахих гэрээ байгуулагдаж, 2-р дайны туршид хоёр улс хоорондоо тулалдсангүй. Энэ нь Халхын голын ялагдлын шууд үр дагавар байв.</p></article>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Шалгалт (<span id="quiz-count"></span> асуулт)</h2>
+    <ol class="quiz" id="quiz"></ol>
+    <div class="actions" id="actions">
+      <button class="primary" id="submitBtn" disabled>Дуусгах</button>
+    </div>
+  </section>
+
+  <footer>
+    <div>Эх сурвалж: Wikipedia, БНМАУ-ын түүхийн материалууд · <span id="year"></span></div>
+    <div class="authors">
+      Хийсэн: <strong>Чинбаяр</strong>, <strong>Өлзийхишиг</strong>, <strong>Содбаяр</strong>, <strong>Эрхэмбаяр</strong>
+    </div>
+  </footer>
+</div>
+
+<script>
+const quiz = [
+  { q: 'Халхын голын дайн хэдэн онд болсон бэ?', options: ['1937', '1939', '1941', '1945'], answer: 1 },
+  { q: 'Зөвлөлтийн талын гол командлагч хэн байсан бэ?', options: ['И.Сталин', 'Г.К.Жуков', 'К.Ворошилов', 'С.Тимошенко'], answer: 1 },
+  { q: 'Дайн аль гол, аймгийн нутагт болсон бэ?', options: ['Онон гол, Хэнтий', 'Халхын гол, Дорнод', 'Туул гол, Төв', 'Сэлэнгэ, Сэлэнгэ'], answer: 1 },
+  { q: 'Японы тал ямар улсын нэрийн дор оролцсон бэ?', options: ['Солонгос', 'Манж Го', 'Хятад', 'Тайвань'], answer: 1 },
+  { q: 'Жуковын ерөнхий довтолгоо хэзээ эхэлсэн бэ?', options: ['1939.07.02', '1939.08.20', '1939.09.16', '1939.05.28'], answer: 1 },
+  { q: 'Гал зогсоох гэрээ хэзээ байгуулагдсан бэ?', options: ['1939.05.11', '1939.08.31', '1939.09.16', '1940.01.01'], answer: 2 },
+  { q: 'Японы 23-р дивизийн командлагч хэн байсан бэ?', options: ['Ёшижиро Умэзу', 'Мичитаро Комацубара', 'Хидэки Тожо', 'Исороку Ямамото'], answer: 1 },
+  { q: 'Энэ дайны ачаар Япон ямар стратеги сонгосон бэ?', options: ['Хойшоо тэлэх (ЗХУ руу)', 'Урагшаа тэлэх (Номхон далай руу)', 'Тайван байх', 'Хятадаас гарах'], answer: 1 },
+  { q: 'Жуковын ашигласан гол тактик юу байсан бэ?', options: ['Шууд довтолгоо', 'Хүрээлэн устгах', 'Ухарч цохих', 'Хамгаалалт'], answer: 1 },
+  { q: 'Халхын голын дайныг Японд юу гэж нэрлэдэг вэ?', options: ['Манжуурын хэрэг', 'Номонханы хэрэг', 'Мукдэны хэрэг', 'Шанхайн хэрэг'], answer: 1 },
+];
+
+const answers = {};
+let submitted = false;
+
+document.getElementById('quiz-count').textContent = quiz.length;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const quizEl = document.getElementById('quiz');
+const submitBtn = document.getElementById('submitBtn');
+const actionsEl = document.getElementById('actions');
+
+function render() {
+  quizEl.innerHTML = '';
+  quiz.forEach((q, qi) => {
+    const li = document.createElement('li');
+    const qDiv = document.createElement('div');
+    qDiv.className = 'q';
+    qDiv.textContent = q.q;
+    li.appendChild(qDiv);
+
+    const opts = document.createElement('div');
+    opts.className = 'options';
+    q.options.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.textContent = opt;
+      const picked = answers[qi] === oi;
+      const correct = submitted && oi === q.answer;
+      const wrong = submitted && picked && oi !== q.answer;
+      if (picked) btn.classList.add('picked');
+      if (correct) btn.classList.add('correct');
+      if (wrong) btn.classList.add('wrong');
+      btn.onclick = () => {
+        if (submitted) return;
+        answers[qi] = oi;
+        submitBtn.disabled = Object.keys(answers).length !== quiz.length;
+        render();
+      };
+      opts.appendChild(btn);
+    });
+    li.appendChild(opts);
+    quizEl.appendChild(li);
+  });
+}
+
+submitBtn.onclick = () => {
+  submitted = true;
+  const score = quiz.reduce((s, q, i) => s + (answers[i] === q.answer ? 1 : 0), 0);
+  const percent = Math.round((score / quiz.length) * 100);
+  const grade = percent >= 90 ? 'Гайхалтай!' : percent >= 70 ? 'Сайн' : percent >= 50 ? 'Дунд' : 'Дахин уншаарай';
+
+  actionsEl.innerHTML = '';
+  const scoreDiv = document.createElement('div');
+  scoreDiv.className = 'score';
+  scoreDiv.innerHTML = 'Үр дүн: <strong>' + score + '</strong> / ' + quiz.length + ' (' + percent + '%) — <em>' + grade + '</em>';
+  actionsEl.appendChild(scoreDiv);
+
+  const resetBtn = document.createElement('button');
+  resetBtn.className = 'primary';
+  resetBtn.textContent = 'Дахин эхлэх';
+  resetBtn.onclick = () => {
+    for (const k in answers) delete answers[k];
+    submitted = false;
+    actionsEl.innerHTML = '';
+    const newBtn = document.createElement('button');
+    newBtn.className = 'primary';
+    newBtn.id = 'submitBtn';
+    newBtn.textContent = 'Дуусгах';
+    newBtn.disabled = true;
+    newBtn.onclick = submitBtn.onclick;
+    actionsEl.appendChild(newBtn);
+    window.submitBtn = newBtn;
+    render();
+  };
+  actionsEl.appendChild(resetBtn);
+  render();
+};
+
+render();
+</script>
+</body>
+</html>
